@@ -1,6 +1,6 @@
 package com.serilum.healingcampfire;
 
-import com.natamus.collective.data.BlockEntityData;
+import com.serilum.collective.data.BlockEntityData;
 import com.serilum.healingcampfire.config.ConfigHandler;
 
 public class ModCommon {

@@ -1,7 +1,7 @@
 package com.serilum.healingcampfire;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.healingcampfire.forge.config.IntegrateForgeConfig;
 import com.serilum.healingcampfire.forge.events.ForgeCampfireEvent;
 import com.serilum.healingcampfire.util.Reference;

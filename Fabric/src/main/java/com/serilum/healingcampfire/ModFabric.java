@@ -1,8 +1,8 @@
 package com.serilum.healingcampfire;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
-import com.natamus.collective.fabric.callbacks.CollectivePlayerEvents;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
+import com.serilum.collective.fabric.callbacks.CollectivePlayerEvents;
 import com.serilum.healingcampfire.events.CampfireEvent;
 import com.serilum.healingcampfire.util.Reference;
 import net.fabricmc.api.ModInitializer;

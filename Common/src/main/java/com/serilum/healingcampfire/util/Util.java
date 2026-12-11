@@ -1,6 +1,6 @@
 package com.serilum.healingcampfire.util;
 
-import com.natamus.collective.functions.CampfireFunctions;
+import com.serilum.collective.functions.CampfireFunctions;
 import com.serilum.healingcampfire.config.ConfigHandler;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;

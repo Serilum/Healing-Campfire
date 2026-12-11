@@ -1,6 +1,6 @@
 package com.serilum.healingcampfire.events;
 
-import com.natamus.collective.data.BlockEntityData;
+import com.serilum.collective.data.BlockEntityData;
 import com.serilum.healingcampfire.config.ConfigHandler;
 import com.serilum.healingcampfire.util.Util;
 import net.minecraft.core.BlockPos;
