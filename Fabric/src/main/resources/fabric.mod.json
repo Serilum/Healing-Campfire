@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "healingcampfire",
-  "version": "7.1",
+  "version": "7.2",
 
   "name": "Healing Campfire",
   "description": "Creates an area around the campfire where players and passive mobs receive the regeneration effect in a configurable radius.",
@@ -23,7 +23,7 @@
     "fabric-api": "*",
     "minecraft": ">=26.1",
     "java": ">=25",
-    "collective": ">=8.71"
+    "collective": ">=9.1"
   },
 
   "custom": {
@@ -41,7 +41,6 @@
 	  "If you would like to contribute too, check out https://serilum.com/donate",
 	  " ",
 	  "Membership sponsors:",
-	  " AnyankaT",
 	  " aternosorg",
 	  " Cherriesaurus",
 	  " Linda Jansen",
