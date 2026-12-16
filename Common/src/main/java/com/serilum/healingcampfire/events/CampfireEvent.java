@@ -1,6 +1,7 @@
 package com.serilum.healingcampfire.events;
 
 import com.serilum.collective.data.BlockEntityData;
+import com.serilum.collective.functions.BlockPosFunctions;
 import com.serilum.healingcampfire.config.ConfigHandler;
 import com.serilum.healingcampfire.util.Util;
 import net.minecraft.core.BlockPos;
@@ -11,7 +12,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 
 import java.util.List;
 
@@ -26,8 +26,6 @@ public class CampfireEvent {
 			return;
 		}
 
-		BlockPos playerPos = player.blockPosition();
-
 		BlockPos campfirePos = null;
 		BlockState campfireState = null;
 		for (BlockEntity campfireBlockEntity : campfires) {
@@ -37,7 +35,7 @@ public class CampfireEvent {
 			}
 
 			BlockPos nearbyCampfirePos = campfireBlockEntity.getBlockPos();
-			if (!nearbyCampfirePos.closerThan(playerPos, Util.getHealingRadius(nearbyCampfireState))) {
+			if (!BlockPosFunctions.withinDistance(player, nearbyCampfirePos, Util.getHealingRadius(nearbyCampfireState))) {
 				continue;
 			}
 
@@ -59,8 +57,8 @@ public class CampfireEvent {
 			}
 		}
 
-		double r = Util.getHealingRadius(campfireState);
-		for (Entity entity : level.getEntities(player, new AABB(campfirePos.getX()-r, campfirePos.getY()-r, campfirePos.getZ()-r, campfirePos.getX()+r, campfirePos.getY()+r, campfirePos.getZ()+r))) {
+		double radius = Util.getHealingRadius(campfireState);
+		for (Entity entity : Util.getEntitiesAroundCampfire(level, player, campfirePos, radius)) {
 			if (!(entity instanceof LivingEntity livingEntity) || entity instanceof Player) {
 				continue;
 			}
