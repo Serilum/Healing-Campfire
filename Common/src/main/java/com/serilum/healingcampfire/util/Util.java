@@ -1,7 +1,9 @@
 package com.serilum.healingcampfire.util;
 
+import com.natamus.collective.functions.BlockPosFunctions;
 import com.natamus.collective.functions.CampfireFunctions;
 import com.serilum.healingcampfire.config.ConfigHandler;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -15,6 +17,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,6 +49,30 @@ public class Util {
 			return ConfigHandler.soulCampfireHealingRadius;
 		}
 		return ConfigHandler.healingRadius;
+	}
+
+	public static List<Entity> getEntitiesAroundCampfire(Level level, Player player, BlockPos campfirePos, double radius) {
+		if (isCampfireOnMovingStructure(player, campfirePos, radius)) {
+			return getEntitiesAroundMovingCampfire(level, player, campfirePos, radius);
+		}
+
+		return level.getEntities(player, new AABB(campfirePos.getX()-radius, campfirePos.getY()-radius, campfirePos.getZ()-radius, campfirePos.getX()+radius, campfirePos.getY()+radius, campfirePos.getZ()+radius));
+	}
+
+	public static boolean isCampfireOnMovingStructure(Player player, BlockPos campfirePos, double radius) {
+		return !campfirePos.closerThan(player.blockPosition(), radius);
+	}
+
+	public static List<Entity> getEntitiesAroundMovingCampfire(Level level, Player player, BlockPos campfirePos, double radius) {
+		List<Entity> entitiesAroundCampfire = new ArrayList<>();
+
+		for (Entity entity : level.getEntities(player, player.getBoundingBox().inflate(radius*2))) {
+			if (BlockPosFunctions.withinDistance(entity, campfirePos, radius)) {
+				entitiesAroundCampfire.add(entity);
+			}
+		}
+
+		return entitiesAroundCampfire;
 	}
 
 	public static boolean healsHostileMobsInstead(BlockState campfireState) {
